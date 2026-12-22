@@ -1,9 +1,9 @@
 
 const ASSETS = {
-  logo: "/assets/VYBE Neon Streaming Logo.png",
-  profile: "/assets/Hand-Drawn Housebound Graffiti Logo.png",
-  banner: "/assets/Housebound Roblox Night Market.png",
-  episode1: "/assets/Housebound EP1_ Living Room Chaos.png"
+  logo: "/VYBE Neon Streaming Logo.png",
+  profile: "/Hand-Drawn Housebound Graffiti Logo.png",
+  banner: "/Housebound Roblox Night Market.png",
+  episode1: "/Housebound EP1_ Living Room Chaos.png"
 };
 
 const SHOWS = [
@@ -25,13 +25,13 @@ const SHOWS = [
       {
         number: 2,
         title: "Episode 2",
-        thumbnail: ASSETS.episode1,
+        thumbnail: ASSETS.banner,
         youtube: ""
       },
       {
         number: 3,
         title: "Episode 3",
-        thumbnail: ASSETS.episode1,
+        thumbnail: ASSETS.banner,
         youtube: ""
       }
     ]
@@ -67,7 +67,7 @@ function header() {
   return `
     <header class="site-header">
       <a href="#/" class="brand">
-        <img src="${ASSETS.logo}" alt="VYBE">
+        <img src="${ASSETS.logo}" alt="VYBE Logo">
       </a>
 
       <nav class="navigation">
@@ -75,9 +75,8 @@ function header() {
         <a href="#/browse">Browse</a>
         <a href="#/categories">Categories</a>
         <a href="#/my-list">My List</a>
+        <a href="#/search">Search</a>
       </nav>
-
-      <a href="#/search" class="search-link">Search</a>
     </header>
   `;
 }
@@ -111,7 +110,7 @@ function homePage() {
   return `
     <section class="hero" style="
       background-image:
-        linear-gradient(90deg, #080810 3%, rgba(8,8,16,.85) 45%, rgba(8,8,16,.1)),
+        linear-gradient(90deg, #080810 3%, rgba(8,8,16,.85) 45%, rgba(8,8,16,.15)),
         url('${show.banner}');
       background-size: cover;
       background-position: center;
@@ -120,9 +119,11 @@ function homePage() {
         <p class="eyebrow">NOW STREAMING ON VYBE</p>
         <h1>${show.title}</h1>
         <p>${show.description}</p>
+
         <a class="primary-button" href="#/watch/${show.id}/1">
           ▶ WATCH EPISODE 1
         </a>
+
         <a class="secondary-button" href="#/show/${show.id}">
           EXPLORE SHOW
         </a>
@@ -132,21 +133,25 @@ function homePage() {
     <section class="content-section">
       <p class="eyebrow">VYBE ORIGINALS</p>
       <h2>Featured Shows</h2>
+
       <div class="show-grid">
         ${SHOWS.map(showCard).join("")}
       </div>
     </section>
 
     <section class="content-section">
-      <h2>Continue Watching</h2>
-      <a class="episode-feature" href="#/watch/housebound/1">
-        <img src="${episode.thumbnail}" alt="${episode.title}">
-        <div>
-          <p class="eyebrow">HOUSEBOUND • EPISODE 1</p>
-          <h3>${episode.title}</h3>
-          <p>Watch now on VYBE</p>
-        </div>
-      </a>
+      <h2>Latest Episodes</h2>
+
+      <div class="show-grid">
+        <a class="show-card" href="#/watch/${show.id}/1">
+          <img src="${episode.thumbnail}" alt="${episode.title}">
+          <div class="card-info">
+            <p>HOUSEBOUND • EPISODE 1</p>
+            <h3>${episode.title}</h3>
+            <p>▶ Watch now</p>
+          </div>
+        </a>
+      </div>
     </section>
   `;
 }
@@ -155,7 +160,10 @@ function browsePage() {
   return `
     <section class="content-section">
       <h1>Browse Shows</h1>
-      <div class="show-grid">${SHOWS.map(showCard).join("")}</div>
+      <p>Discover creator shows available on VYBE.</p>
+      <div class="show-grid">
+        ${SHOWS.map(showCard).join("")}
+      </div>
     </section>
   `;
 }
@@ -163,26 +171,33 @@ function browsePage() {
 function showPage(id) {
   const show = SHOWS.find(item => item.id === id);
 
-  if (!show) return `<section class="content-section"><h1>Show not found</h1></section>`;
+  if (!show) {
+    return `<section class="content-section"><h1>Show not found</h1></section>`;
+  }
 
   return `
     <section class="show-banner">
-      <img src="${show.banner}" alt="${show.title} artwork">
+      <img src="${show.banner}" alt="${show.title} official artwork">
+
       <div>
         <p class="eyebrow">VYBE ORIGINAL</p>
         <h1>${show.title}</h1>
         <p>${show.creators}</p>
         <p>${show.description}</p>
-        <a class="primary-button" href="#/watch/${show.id}/1">▶ WATCH NOW</a>
+        <a class="primary-button" href="#/watch/${show.id}/1">
+          ▶ WATCH NOW
+        </a>
       </div>
     </section>
 
     <section class="content-section">
       <h2>All Episodes</h2>
+
       <div class="show-grid">
         ${show.episodes.map(episode => `
           <a class="show-card" href="#/watch/${show.id}/${episode.number}">
             <img src="${episode.thumbnail}" alt="${episode.title}">
+
             <div class="card-info">
               <p>EPISODE ${episode.number}</p>
               <h3>${episode.title}</h3>
@@ -197,32 +212,48 @@ function showPage(id) {
 
 function watchPage(showId, episodeNumber) {
   const show = SHOWS.find(item => item.id === showId);
-  if (!show) return `<section class="content-section"><h1>Show not found</h1></section>`;
 
-  const episode = show.episodes.find(item => item.number === Number(episodeNumber));
-  if (!episode) return `<section class="content-section"><h1>Episode not found</h1></section>`;
+  if (!show) {
+    return `<section class="content-section"><h1>Show not found</h1></section>`;
+  }
+
+  const episode = show.episodes.find(
+    item => item.number === Number(episodeNumber)
+  );
+
+  if (!episode) {
+    return `<section class="content-section"><h1>Episode not found</h1></section>`;
+  }
 
   const videoId = getYoutubeId(episode.youtube);
 
   return `
     <section class="content-section watch-section">
-      <a href="#/show/${show.id}" class="back-link">← Back to ${show.title}</a>
+      <a href="#/show/${show.id}" class="back-link">
+        ← Back to ${show.title}
+      </a>
+
+      <p class="eyebrow">HOUSEBOUND • EPISODE ${episode.number}</p>
       <h1>${episode.title}</h1>
 
       ${
         videoId
-          ? `<div class="player">
+          ? `
+            <div class="player">
               <iframe
                 src="https://www.youtube-nocookie.com/embed/${videoId}"
                 title="${show.title} ${episode.title}"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen>
               </iframe>
-            </div>`
-          : `<div class="coming-soon">
+            </div>
+          `
+          : `
+            <div class="coming-soon">
               <h2>Coming Soon</h2>
               <p>This episode has not been released yet.</p>
-            </div>`
+            </div>
+          `
       }
     </section>
   `;
@@ -232,7 +263,13 @@ function searchPage() {
   return `
     <section class="content-section">
       <h1>Search VYBE</h1>
-      <input id="search-input" type="search" placeholder="Search shows...">
+
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Search for a show..."
+      >
+
       <div id="search-results" class="show-grid">
         ${SHOWS.map(showCard).join("")}
       </div>
@@ -241,7 +278,15 @@ function searchPage() {
 }
 
 function categoriesPage() {
-  return browsePage();
+  return `
+    <section class="content-section">
+      <h1>Categories</h1>
+      <p>Explore creator shows on VYBE.</p>
+      <div class="show-grid">
+        ${SHOWS.map(showCard).join("")}
+      </div>
+    </section>
+  `;
 }
 
 function myListPage() {
@@ -254,17 +299,30 @@ function myListPage() {
 }
 
 function render() {
-  const parts = window.location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  const parts = window.location.hash
+    .replace(/^#\/?/, "")
+    .split("/")
+    .filter(Boolean);
+
   let page;
 
-  if (!parts.length) page = homePage();
-  else if (parts[0] === "browse") page = browsePage();
-  else if (parts[0] === "show") page = showPage(parts[1]);
-  else if (parts[0] === "watch") page = watchPage(parts[1], parts[2]);
-  else if (parts[0] === "search") page = searchPage();
-  else if (parts[0] === "categories") page = categoriesPage();
-  else if (parts[0] === "my-list") page = myListPage();
-  else page = `<section class="content-section"><h1>Page not found</h1></section>`;
+  if (parts.length === 0) {
+    page = homePage();
+  } else if (parts[0] === "browse") {
+    page = browsePage();
+  } else if (parts[0] === "show") {
+    page = showPage(parts[1]);
+  } else if (parts[0] === "watch") {
+    page = watchPage(parts[1], parts[2]);
+  } else if (parts[0] === "search") {
+    page = searchPage();
+  } else if (parts[0] === "categories") {
+    page = categoriesPage();
+  } else if (parts[0] === "my-list") {
+    page = myListPage();
+  } else {
+    page = `<section class="content-section"><h1>Page not found</h1></section>`;
+  }
 
   app.innerHTML = header() + page + footer();
 
@@ -273,13 +331,16 @@ function render() {
   if (searchInput) {
     searchInput.addEventListener("input", event => {
       const query = event.target.value.toLowerCase();
+
       const results = SHOWS.filter(show =>
         show.title.toLowerCase().includes(query) ||
         show.creators.toLowerCase().includes(query)
       );
 
       document.getElementById("search-results").innerHTML =
-        results.length ? results.map(showCard).join("") : "<p>No shows found.</p>";
+        results.length
+          ? results.map(showCard).join("")
+          : "<p>No shows found.</p>";
     });
   }
 }
