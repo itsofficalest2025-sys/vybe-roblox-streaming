@@ -1,0 +1,155 @@
+
+:root {
+  --bg: #050509;
+  --panel: #11111b;
+  --purple: #8b16ff;
+  --blue: #087cff;
+  --text: #ffffff;
+  --muted: #aaaabd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding: 20px 5%;
+  background: #08080e;
+  border-bottom: 1px solid #242436;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.brand span {
+  color: var(--purple);
+}
+
+.nav nav {
+  display: flex;
+  gap: 25px;
+}
+
+.nav nav a {
+  color: var(--muted);
+  font-weight: bold;
+}
+
+.nav nav a:hover {
+  color: white;
+}
+
+#searchInput {
+  margin-left: auto;
+  padding: 12px 16px;
+  border-radius: 25px;
+  background: var(--panel);
+  color: white;
+  border: 1px solid #33334a;
+}
+
+.hero {
+  min-height: 480px;
+  padding: 100px 7%;
+  background: linear-gradient(110deg, #17052c, #071a35, #050509);
+}
+
+.hero h1 {
+  font-size: clamp(45px, 7vw, 85px);
+  margin: 10px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.section {
+  padding: 35px 5%;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #29293d;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--purple);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+button, .btn {
+  display: inline-block;
+  background: linear-gradient(100deg, var(--purple), var(--blue));
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 45px 20px;
+  border-top: 1px solid #242436;
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .nav nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  #searchInput {
+    width: 100%;
+  }
+}
