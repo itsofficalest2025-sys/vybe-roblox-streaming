@@ -1,9 +1,9 @@
 
 :root {
-  --bg: #050509;
-  --panel: #11111b;
-  --purple: #8b16ff;
-  --blue: #087cff;
+  --bg: #080810;
+  --panel: #141421;
+  --purple: #913cff;
+  --blue: #176bff;
   --text: #ffffff;
   --muted: #aaaabd;
 }
@@ -24,132 +24,243 @@ a {
   text-decoration: none;
 }
 
-.nav {
+.site-header {
   display: flex;
   align-items: center;
-  gap: 35px;
-  padding: 20px 5%;
-  background: #08080e;
-  border-bottom: 1px solid #242436;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 20px 6%;
+  background: #090911;
+  border-bottom: 1px solid #242438;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
 }
 
-.brand {
+.logo {
   font-size: 30px;
   font-weight: 900;
   letter-spacing: 3px;
 }
 
-.brand span {
+.logo span {
   color: var(--purple);
 }
 
-.nav nav {
+.navigation {
   display: flex;
   gap: 25px;
 }
 
-.nav nav a {
+.navigation a {
   color: var(--muted);
   font-weight: bold;
 }
 
-.nav nav a:hover {
+.navigation a:hover {
   color: white;
-}
-
-#searchInput {
-  margin-left: auto;
-  padding: 12px 16px;
-  border-radius: 25px;
-  background: var(--panel);
-  color: white;
-  border: 1px solid #33334a;
 }
 
 .hero {
-  min-height: 480px;
-  padding: 100px 7%;
-  background: linear-gradient(110deg, #17052c, #071a35, #050509);
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  padding: 70px 7%;
+  background:
+    linear-gradient(90deg, #090911 5%, rgba(9,9,17,.85) 45%, rgba(9,9,17,.2)),
+    linear-gradient(120deg, #28104b, #071d40, #080810);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  color: #b98aff;
+  font-weight: bold;
+  letter-spacing: 4px;
 }
 
 .hero h1 {
-  font-size: clamp(45px, 7vw, 85px);
-  margin: 10px 0;
+  font-size: clamp(48px, 8vw, 90px);
+  margin: 15px 0;
 }
 
 .hero p {
-  color: var(--muted);
+  color: #d0d0dc;
   font-size: 19px;
+  line-height: 1.6;
 }
 
-.section {
-  padding: 35px 5%;
+.primary-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 15px 28px;
+  border-radius: 7px;
+  background: linear-gradient(100deg, var(--purple), var(--blue));
+  color: white;
+  font-weight: bold;
 }
 
-.cards {
+.primary-button:hover {
+  filter: brightness(1.15);
+}
+
+.content-section {
+  padding: 45px 6%;
+}
+
+.content-section h1,
+.content-section h2 {
+  margin-top: 0;
+}
+
+.show-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
 }
 
-.card {
+.show-card {
+  display: block;
   background: var(--panel);
-  border: 1px solid #29293d;
+  border: 1px solid #292940;
   border-radius: 12px;
   overflow: hidden;
-  transition: transform .2s;
+  transition: .2s;
 }
 
-.card:hover {
-  transform: translateY(-4px);
+.show-card:hover {
+  transform: translateY(-5px);
   border-color: var(--purple);
 }
 
-.card img {
+.show-card img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  display: block;
 }
 
-.card-content {
-  padding: 15px;
+.card-info {
+  padding: 17px;
 }
 
-button, .btn {
-  display: inline-block;
-  background: linear-gradient(100deg, var(--purple), var(--blue));
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 22px;
-  font-weight: bold;
-  cursor: pointer;
+.card-info h3 {
+  margin: 0 0 8px;
 }
 
-footer {
-  text-align: center;
-  padding: 45px 20px;
-  border-top: 1px solid #242436;
+.card-info p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.show-banner {
+  min-height: 380px;
+  padding: 50px 7%;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  background: linear-gradient(110deg, #211039, #0a1937, #080810);
+}
+
+.show-banner img {
+  width: 38%;
+  max-width: 500px;
+  border-radius: 12px;
+}
+
+.show-banner p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.episode-list {
+  display: grid;
+  gap: 15px;
+}
+
+.episode-card {
+  background: var(--panel);
+  border: 1px solid #292940;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.episode-card p {
   color: var(--muted);
 }
 
+.watch-section {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.back-link {
+  color: #b98aff;
+  display: inline-block;
+  margin-bottom: 25px;
+}
+
+.player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.coming-soon {
+  padding: 80px 20px;
+  text-align: center;
+  background: var(--panel);
+  border-radius: 12px;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 45px 20px;
+  border-top: 1px solid #242438;
+  color: var(--muted);
+}
+
+.site-footer h2 {
+  color: white;
+  letter-spacing: 4px;
+}
+
 @media (max-width: 700px) {
-  .nav {
+  .site-header {
     flex-wrap: wrap;
-    gap: 15px;
   }
 
-  .nav nav {
-    order: 3;
+  .navigation {
     width: 100%;
     justify-content: space-between;
     gap: 10px;
   }
 
-  #searchInput {
+  .show-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .show-banner img {
     width: 100%;
+  }
+
+  .episode-card {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
