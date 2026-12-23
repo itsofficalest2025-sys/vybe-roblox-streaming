@@ -24,12 +24,13 @@ a {
   text-decoration: none;
 }
 
+/* HEADER AND LOGO */
 .site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 25px;
-  padding: 20px 6%;
+  padding: 12px 6%;
   background: #090911;
   border-bottom: 1px solid #242438;
   position: sticky;
@@ -37,18 +38,22 @@ a {
   z-index: 20;
 }
 
-.logo {
-  font-size: 30px;
-  font-weight: 900;
-  letter-spacing: 3px;
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
-.logo span {
-  color: var(--purple);
+.brand img {
+  width: 125px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
 }
 
 .navigation {
   display: flex;
+  align-items: center;
   gap: 25px;
 }
 
@@ -104,6 +109,16 @@ a {
 
 .primary-button:hover {
   filter: brightness(1.15);
+}
+
+.secondary-button {
+  display: inline-block;
+  margin: 15px 0 0 10px;
+  padding: 15px 28px;
+  border: 1px solid #777;
+  border-radius: 7px;
+  color: white;
+  font-weight: bold;
 }
 
 .content-section {
@@ -248,6 +263,11 @@ a {
     width: 100%;
     justify-content: space-between;
     gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand img {
+    width: 110px;
   }
 
   .show-banner {
