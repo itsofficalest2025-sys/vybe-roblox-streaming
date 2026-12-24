@@ -936,3 +936,37 @@ img {
 .season-shelf-title{margin:0 0 8px;color:#d9d9dd;font-size:14px;font-weight:700}
 #app{animation:vybePageIn .32s ease both}
 @keyframes vybePageIn{from{opacity:.86;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+
+/* VYBE streaming enhancements */
+.vybe-home-additions{padding:4px 0 12px}
+.vybe-added-shelf .episode-row{padding-bottom:20px}
+.vybe-feature-card{flex:0 0 clamp(220px,24vw,300px);scroll-snap-align:start}
+.vybe-feature-card .episode-thumbnail{aspect-ratio:16/9;height:auto}
+.vybe-feature-card .episode-thumbnail img{object-fit:cover}
+.vybe-profile-button,.vybe-icon-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#17181b;border:1px solid rgba(255,255,255,.14);color:#f5f5f6;border-radius:7px;padding:8px 11px;font-size:12px;font-weight:700}
+.vybe-profile-button:hover,.vybe-icon-button:hover{background:#27282d}
+.vybe-avatar{width:30px;height:30px;display:inline-grid;place-items:center;border-radius:7px;background:#28252f;color:#c6b5ff;font-size:18px}
+.vybe-tools{position:relative;display:flex;align-items:center}
+.vybe-icon-button{font-size:18px;position:relative}
+.vybe-notice-dot{width:6px;height:6px;position:absolute;right:7px;top:6px;background:#a78bfa;border-radius:50%}
+.vybe-notice-panel{position:absolute;right:5%;top:calc(100% + 8px);z-index:300;width:min(330px,90vw);padding:18px;background:#17181b;border:1px solid #34353b;border-radius:10px;box-shadow:0 18px 50px #000b}
+.vybe-notice-panel p,.vybe-notice-panel small{color:#b7b8bf;font-size:12px;line-height:1.5}
+.vybe-modal-backdrop{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:#000c;backdrop-filter:blur(9px)}
+.vybe-modal{position:relative;width:min(620px,100%);max-height:90vh;overflow:auto;padding:30px;background:#151619;border:1px solid #37383e;border-radius:13px;box-shadow:0 25px 80px #0009}
+.vybe-modal h2{font-size:30px;margin:8px 0 22px}
+.vybe-modal-close{position:absolute;right:16px;top:13px;background:none;border:0;color:#fff;font-size:27px}
+.vybe-profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.vybe-profile-choice{display:flex;flex-direction:column;align-items:center;gap:8px;padding:15px 8px;background:#202126;border:1px solid #383940;border-radius:9px;color:#fff}
+.vybe-profile-choice:hover{border-color:#a58aff}
+.vybe-profile-choice .vybe-avatar{width:48px;height:48px;font-size:25px}
+.vybe-profile-choice small,.vybe-local-note{color:#a4a5ac;font-size:11px}
+.vybe-profile-form{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:25px;padding-top:20px;border-top:1px solid #33343a}
+.vybe-profile-form h3{width:100%;margin:0}
+.vybe-profile-form input:not([type=checkbox]),.vybe-profile-form select{min-width:0;flex:1;padding:11px;background:#222329;border:1px solid #42434a;border-radius:6px;color:#fff}
+.vybe-profile-form label{font-size:12px;color:#c5c5cc}
+.vybe-profile-form .primary-button{border:0}
+.vybe-local-note{line-height:1.5;margin:18px 0 0}
+.vybe-toast{position:fixed;left:50%;bottom:25px;z-index:12000;transform:translate(-50%,15px);opacity:0;pointer-events:none;padding:12px 18px;background:#f4f4f5;color:#111;border-radius:8px;font-size:13px;font-weight:700;box-shadow:0 8px 30px #0007;transition:.2s}
+.vybe-toast.visible{opacity:1;transform:translate(-50%,0)}
+@media(max-width:650px){.vybe-profile-button{padding:6px}.vybe-profile-button>span:nth-child(2){display:none}.vybe-modal{padding:23px 18px}.vybe-profile-form{align-items:stretch}.vybe-profile-form input:not([type=checkbox]){flex-basis:100%}}
