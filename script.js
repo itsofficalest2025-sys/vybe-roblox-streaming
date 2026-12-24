@@ -126,7 +126,7 @@ const SHOWS = [
   {
     id: "brookhaven-academy",
     title: "Brookhaven Academy",
-    creators: "Brookhaven Academy",
+    creators: "Original series creator — see the linked YouTube playlists for uploader credit",
     description: "Step into Brookhaven Academy and follow every episode across the available seasons.",
     logo: "",
     seasons: [
@@ -712,6 +712,10 @@ function categoriesPage() {
     { title: "Movies", description: "Full-length films", href: "#/category/movies" },
     { title: "Short Films", description: "Short stories and films", href: "#/category/short-films" },
     { title: "Reality Shows", description: "Series and competitions", href: "#/category/reality-shows" },
+    { title: "Brookhaven", description: "Stories and films made in Brookhaven", href: "#/category/brookhaven" },
+    { title: "Bloxburg", description: "Movies and stories made in Bloxburg", href: "#/category/bloxburg" },
+    { title: "Creator Custom Maps", description: "Films made in custom maps built by Roblox creators", href: "#/category/custom-maps" },
+    { title: "Other Roblox Games", description: "Films and series made in other Roblox games", href: "#/category/other-roblox-games" },
     { title: "Videos", description: "Regular creator videos", href: "#/category/videos" }
   ];
 
@@ -734,10 +738,15 @@ function categoriesPage() {
 }
 
 function categoryPage(category) {
+  const brookhavenShow = SHOWS.filter(show => show.id === "brookhaven-academy");
   const data = {
     movies: { title: "Movies", items: LIBRARY.movies.map(libraryCard) },
     "short-films": { title: "Short Films", items: LIBRARY.shortFilms.map(libraryCard) },
     "reality-shows": { title: "Reality Shows", items: SHOWS.map(showCard) },
+    brookhaven: { title: "Brookhaven", items: [...brookhavenShow.map(showCard), ...LIBRARY.shortFilms.filter(item => /brookhaven/i.test(item.title + " " + item.description)).map(libraryCard)] },
+    bloxburg: { title: "Bloxburg", items: LIBRARY.movies.filter(item => /bloxburg/i.test(item.title + " " + item.description)).map(libraryCard) },
+    "custom-maps": { title: "Creator Custom Maps", items: [] },
+    "other-roblox-games": { title: "Other Roblox Games", items: [] },
     videos: { title: "Videos", items: LIBRARY.videos.map(libraryCard) }
   }[category];
 
@@ -779,6 +788,15 @@ function showPage(id, requestedSeason) {
         <h1>${escapeHTML(show.title)}</h1>
         <p>Created by ${escapeHTML(show.creators)}</p>
         <p class="show-description">${escapeHTML(show.description)}</p>
+        ${show.id === "brookhaven-academy" ? `
+          <div class="creator-credit">
+            <strong>Creator credit</strong>
+            <p>Brookhaven Academy episodes and thumbnails are from the original YouTube playlists. Please use the playlist links below to view and credit the original uploader.</p>
+            <div class="creator-credit-links">
+              ${show.seasons.map(season => `<a href="https://www.youtube.com/playlist?list=${encodeURIComponent(season.playlistId)}" target="_blank" rel="noopener noreferrer">${escapeHTML(season.name)} original playlist ↗</a>`).join("")}
+            </div>
+          </div>
+        ` : ""}
 
         <button class="primary-button list-toggle" data-list="${show.id}">
           ${isInList(show.id) ? "✓ In My List" : "+ Add to My List"}
