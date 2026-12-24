@@ -4,68 +4,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090d">
+  <meta name="theme-color" content="#080810">
 
   <title>VYBE — Your Shows. Your World.</title>
 
-  <meta name="description" content="Discover and watch Roblox creator shows on VYBE.">
-
-  <link rel="icon" href="VYBE Neon Streaming Logo.png" type="image/png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta
+    name="description"
+    content="Discover and watch Roblox creator shows on VYBE."
+  >
 
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    #vybe-loading-screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 999999;
+      background: #080810;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #vybe-loading-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #vybe-loading-screen.finished {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- VYBE INTRO -->
-  <div id="vybe-loader" class="vybe-loader" aria-label="Loading VYBE">
-    <div class="loader-content">
-      <img
-        src="VYBE Neon Streaming Logo.png"
-        alt="VYBE"
-        class="loader-logo"
-      >
+  <!-- VYBE FULL-SCREEN LOADING VIDEO -->
 
-      <div class="loader-progress">
-        <div class="loader-progress-fill"></div>
-      </div>
-
-      <p>YOUR SHOWS. YOUR WORLD.</p>
-    </div>
+  <div id="vybe-loading-screen">
+    <video autoplay muted playsinline preload="auto">
+      <source src="/vybe-loading.mp4" type="video/mp4">
+    </video>
   </div>
 
-  <!-- MAIN APPLICATION -->
+  <!-- MAIN WEBSITE -->
+
   <div id="app">
-    <noscript>
-      <p>Please enable JavaScript to use VYBE.</p>
-    </noscript>
-
-    <p class="initial-loading">Loading VYBE...</p>
+    <p style="padding:40px;text-align:center">
+      Loading VYBE...
+    </p>
   </div>
 
-  <!-- APPLICATION SCRIPTS -->
+  <!-- WEBSITE JAVASCRIPT -->
+
   <script src="script.js"></script>
 
+  <!-- LOADING SCREEN CONTROLS -->
+
   <script>
-    // Remove the intro after the page has loaded.
-    window.addEventListener("load", function () {
-      const loader = document.getElementById("vybe-loader");
+    const loadingScreen = document.getElementById(
+      "vybe-loading-screen"
+    );
 
-      if (loader) {
-        setTimeout(function () {
-          loader.classList.add("loader-hidden");
+    const loadingVideo = loadingScreen.querySelector("video");
 
-          setTimeout(function () {
-            loader.remove();
-          }, 500);
+    let loadingFinished = false;
 
-        }, 900);
-      }
-    });
+    function finishLoading() {
+      if (loadingFinished) return;
+
+      loadingFinished = true;
+      loadingScreen.classList.add("finished");
+
+      setTimeout(() => {
+        loadingScreen.remove();
+      }, 800);
+    }
+
+    loadingVideo.addEventListener("ended", finishLoading);
+
+    loadingVideo.addEventListener("error", finishLoading);
+
+    // Fallback if the video takes too long
+    setTimeout(finishLoading, 15000);
   </script>
 
 </body>
