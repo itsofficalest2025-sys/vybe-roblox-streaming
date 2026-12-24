@@ -503,12 +503,18 @@ function libraryCard(item) {
 }
 
 function section(title, eyebrow, cards, emptyMessage = "More content coming soon.") {
+  const rowId = "shelf-" + String(title).toLowerCase().replace(/[^a-z0-9]+/g, "-");
   return `
     <section class="content-section">
-      <p class="eyebrow">${escapeHTML(eyebrow)}</p>
-      <h2>${escapeHTML(title)}</h2>
+      <div class="carousel-section-heading">
+        <div><p class="eyebrow">${escapeHTML(eyebrow)}</p><h2>${escapeHTML(title)}</h2></div>
+        ${cards.length > 1 ? `<div class="carousel-arrows">
+          <button class="carousel-arrow" type="button" data-scroll-target="${rowId}" data-scroll-direction="-1" aria-label="Scroll ${escapeHTML(title)} left">‹</button>
+          <button class="carousel-arrow" type="button" data-scroll-target="${rowId}" data-scroll-direction="1" aria-label="Scroll ${escapeHTML(title)} right">›</button>
+        </div>` : ""}
+      </div>
       ${cards.length
-        ? `<div class="show-grid">${cards.join("")}</div>`
+        ? `<div class="show-grid home-carousel-row" id="${rowId}">${cards.join("")}</div>`
         : `<p>${escapeHTML(emptyMessage)}</p>`
       }
     </section>
@@ -529,8 +535,12 @@ function showShelf(show) {
       ${show.seasons.map(season => `
         <div class="season-shelf">
           <h3 class="season-shelf-title">${escapeHTML(season.name)}</h3>
-          <div class="episode-row" aria-label="${escapeHTML(show.title)} ${escapeHTML(season.name)} episodes">
-            ${season.episodes.slice().sort((a,b) => a.number-b.number).map(episode => episodeCard(show, episode, season.name)).join("")}
+          <div class="episode-row-wrap">
+            <button class="carousel-arrow episode-arrow" type="button" data-scroll-target="episodes-${show.id}-${show.seasons.indexOf(season)}" data-scroll-direction="-1" aria-label="Scroll episodes left">‹</button>
+            <div class="episode-row" id="episodes-${show.id}-${show.seasons.indexOf(season)}" aria-label="${escapeHTML(show.title)} ${escapeHTML(season.name)} episodes">
+              ${season.episodes.slice().sort((a,b) => a.number-b.number).map(episode => episodeCard(show, episode, season.name)).join("")}
+            </div>
+            <button class="carousel-arrow episode-arrow" type="button" data-scroll-target="episodes-${show.id}-${show.seasons.indexOf(season)}" data-scroll-direction="1" aria-label="Scroll episodes right">›</button>
           </div>
         </div>
       `).join("")}
@@ -1108,6 +1118,16 @@ function myListPage() {
 // ==========================================
 
 function attachEvents() {
+  document.querySelectorAll("[data-scroll-target]").forEach(button => {
+    button.addEventListener("click", () => {
+      const row = document.getElementById(button.dataset.scrollTarget);
+      if (!row) return;
+      const direction = Number(button.dataset.scrollDirection) || 1;
+      row.scrollBy({ left: direction * Math.max(260, row.clientWidth * 0.8), behavior: "smooth" });
+      playInterfaceSound("scroll");
+    });
+  });
+
   document.querySelectorAll("[data-list]").forEach(button => {
     button.addEventListener("click", event => {
       event.preventDefault();
