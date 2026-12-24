@@ -931,3 +931,8 @@ img {
 .hero{min-height:clamp(470px,58vw,650px);background-color:#090a0c}
 @media(max-width:650px){.site-header{flex-direction:row;flex-wrap:wrap}.navigation{order:3;width:100%}.sound-toggle{margin-left:auto}.show-shelf{padding:20px 5% 9px}.shelf-heading{align-items:flex-start}.episode-row .episode-card{flex-basis:78%}.hero{min-height:440px}}
 @media(prefers-reduced-motion:reduce){.episode-row .episode-thumbnail img{transition:none!important}}
+
+.season-shelf{margin-top:16px}
+.season-shelf-title{margin:0 0 8px;color:#d9d9dd;font-size:14px;font-weight:700}
+#app{animation:vybePageIn .32s ease both}
+@keyframes vybePageIn{from{opacity:.86;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
