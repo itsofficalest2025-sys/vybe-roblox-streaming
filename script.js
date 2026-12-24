@@ -5,24 +5,24 @@
    ========================================== */
 
 const ASSETS = {
-  logo: "/VYBE Neon Streaming Logo.png",
+  logo: "VYBE Neon Streaming Logo.png",
 
-  houseboundLogo: "/Hand-Drawn Housebound Graffiti Logo.png",
-  houseboundBanner: "/Housebound Roblox Night Market.png",
-  houseboundEp1: "/Housebound EP1_ Living Room Chaos.png",
-  houseboundEp2: "/Housebound_ Laser Mania!.png",
+  houseboundLogo: "Hand-Drawn Housebound Graffiti Logo.png",
+  houseboundBanner: "Housebound Roblox Night Market.png",
+  houseboundEp1: "Housebound EP1_ Living Room Chaos.png",
+  houseboundEp2: "Housebound_ Laser Mania!.png",
 
-  unpluggedLogo: "/UNPLUGGED LOGO.png",
-  unpluggedS4Final: "/UNPLUGGED S4 EP 14 FINAL.png",
-  unpluggedS5Ep1: "/unplugged s5 epsidoe 1 thumnail.png",
-  unpluggedS5Ep2: "/unplugged s5 ep 2.jpg",
-  unpluggedS5Ep3: "/unplugged s5 ep 3.jpg",
-  unpluggedS5Ep4: "/unplugged s5 ep 4.jpg",
-  unpluggedS5Final: "/unplugged s5 final.jpg",
-  unpluggedS5QA: "/unplugged qna thumnail.png",
+  unpluggedLogo: "UNPLUGGED LOGO.png",
+  unpluggedS4Final: "UNPLUGGED S4 EP 14 FINAL.png",
+  unpluggedS5Ep1: "unplugged s5 epsidoe 1 thumnail.png",
+  unpluggedS5Ep2: "unplugged s5 ep 2.jpg",
+  unpluggedS5Ep3: "unplugged s5 ep 3.jpg",
+  unpluggedS5Ep4: "unplugged s5 ep 4.jpg",
+  unpluggedS5Final: "unplugged s5 final.jpg",
+  unpluggedS5QA: "unplugged qna thumnail.png",
 
-  creatorStatusLogo: "/CREATOR STATUS LOGO.png",
-  creatorStatusEp1: "/creator status episode 1 season 1.jpg"
+  creatorStatusLogo: "CREATOR STATUS LOGO.png",
+  creatorStatusEp1: "creator status episode 1 season 1.jpg"
 };
 
 // ==========================================
@@ -492,6 +492,49 @@ function section(title, eyebrow, cards, emptyMessage = "More content coming soon
   `;
 }
 
+function showShelf(show) {
+  const episodes = show.seasons.flatMap(season => season.episodes.map(episode => ({ episode, seasonName: season.name })));
+  return `
+    <section class="show-shelf">
+      <div class="shelf-heading"><div><p class="eyebrow">VYBE SERIES</p><h2>${escapeHTML(show.title)}</h2><p class="shelf-description">${escapeHTML(show.description || show.creators || "")}</p></div><a class="shelf-view-all" href="#/show/${show.id}">Explore show →</a></div>
+      <div class="episode-row" aria-label="${escapeHTML(show.title)} episodes">${episodes.map(({episode, seasonName}) => episodeCard(show, episode, seasonName)).join("")}</div>
+    </section>`;
+}
+
+let soundContext = null;
+let lastScrollSoundAt = 0;
+function playInterfaceSound(kind = "click") {
+  if (!soundEnabled) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    soundContext ||= new AC();
+    if (soundContext.state === "suspended") soundContext.resume();
+    const osc = soundContext.createOscillator(), gain = soundContext.createGain(), now = soundContext.currentTime;
+    const freq = kind === "scroll" ? 510 : 680, duration = kind === "scroll" ? .035 : .075;
+    osc.type = "sine"; osc.frequency.setValueAtTime(freq, now); osc.frequency.exponentialRampToValueAtTime(freq * .78, now + duration);
+    gain.gain.setValueAtTime(kind === "scroll" ? .012 : .022, now); gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
+    osc.connect(gain); gain.connect(soundContext.destination); osc.start(now); osc.stop(now + duration);
+  } catch (error) { console.warn("VYBE sound unavailable", error); }
+}
+function updateSoundButton() {
+  const button = document.querySelector(".sound-toggle"); if (!button) return;
+  button.setAttribute("aria-pressed", String(soundEnabled));
+  button.setAttribute("aria-label", soundEnabled ? "Turn interface sounds off" : "Turn interface sounds on");
+  button.querySelector(".sound-label").textContent = soundEnabled ? "Sound on" : "Sound off";
+  button.querySelector(".sound-icon").textContent = soundEnabled ? "♫" : "♪";
+}
+function attachSoundEvents() {
+  updateSoundButton();
+  document.querySelectorAll(".sound-toggle").forEach(button => {
+    if (button.dataset.soundBound) return; button.dataset.soundBound = "true";
+    button.addEventListener("click", () => { soundEnabled = !soundEnabled; saveStorage(STORAGE.sound, soundEnabled); updateSoundButton(); if (soundEnabled) playInterfaceSound(); });
+  });
+  if (document.documentElement.dataset.vybeSounds) return; document.documentElement.dataset.vybeSounds = "true";
+  document.addEventListener("pointerdown", event => { if (event.target.closest("a,button") && !event.target.closest(".sound-toggle")) playInterfaceSound(); }, {passive:true});
+  document.addEventListener("wheel", event => { if (!soundEnabled || !event.target.closest(".show-shelf,.episode-row")) return; const now=Date.now(); if(now-lastScrollSoundAt<180)return; lastScrollSoundAt=now; playInterfaceSound("scroll"); }, {passive:true});
+}
+
 // ==========================================
 // HEADER AND FOOTER
 // ==========================================
@@ -504,12 +547,9 @@ function header() {
       </a>
 
       <nav class="navigation">
-        <a href="#/">Home</a>
-        <a href="#/browse">Browse</a>
-        <a href="#/categories">Categories</a>
-        <a href="#/my-list">My List</a>
-        <a href="#/search">Search</a>
+        <a href="#/">Home</a><a href="#/browse">Browse</a><a href="#/categories">Categories</a><a href="#/my-list">My List</a><a href="#/search">Search</a>
       </nav>
+      <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn interface sounds on"><span class="sound-icon">♪</span><span class="sound-label">Sound off</span></button>
     </header>
   `;
 }
@@ -565,7 +605,7 @@ function homePage() {
 
     ${section("Short Films", "SHORT-FORM STORIES", LIBRARY.shortFilms.map(libraryCard))}
 
-    ${section("Reality Shows", "SERIES AND COMPETITIONS", SHOWS.map(showCard))}
+    ${SHOWS.map(showShelf).join("")}
 
     ${section("Latest Episodes", "LATEST FROM YOUR SHOWS",
       latestEpisodes.slice().reverse().slice(0, 8).map(item =>
@@ -1093,6 +1133,7 @@ function render() {
   app.innerHTML = header() + page + footer();
 
   attachEvents();
+  attachSoundEvents();
 
   if (document.getElementById("vybe-youtube-player")) {
     loadYouTubeAPI();
