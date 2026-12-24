@@ -493,11 +493,24 @@ function section(title, eyebrow, cards, emptyMessage = "More content coming soon
 }
 
 function showShelf(show) {
-  const episodes = show.seasons.flatMap(season => season.episodes.map(episode => ({ episode, seasonName: season.name })));
   return `
     <section class="show-shelf">
-      <div class="shelf-heading"><div><p class="eyebrow">VYBE SERIES</p><h2>${escapeHTML(show.title)}</h2><p class="shelf-description">${escapeHTML(show.description || show.creators || "")}</p></div><a class="shelf-view-all" href="#/show/${show.id}">Explore show →</a></div>
-      <div class="episode-row" aria-label="${escapeHTML(show.title)} episodes">${episodes.map(({episode, seasonName}) => episodeCard(show, episode, seasonName)).join("")}</div>
+      <div class="shelf-heading">
+        <div>
+          <p class="eyebrow">VYBE SERIES</p>
+          <h2>${escapeHTML(show.title)}</h2>
+          <p class="shelf-description">${escapeHTML(show.description || show.creators || "")}</p>
+        </div>
+        <a class="shelf-view-all" href="#/show/${show.id}">Explore show →</a>
+      </div>
+      ${show.seasons.map(season => `
+        <div class="season-shelf">
+          <h3 class="season-shelf-title">${escapeHTML(season.name)}</h3>
+          <div class="episode-row" aria-label="${escapeHTML(show.title)} ${escapeHTML(season.name)} episodes">
+            ${season.episodes.slice().sort((a,b) => a.number-b.number).map(episode => episodeCard(show, episode, season.name)).join("")}
+          </div>
+        </div>
+      `).join("")}
     </section>`;
 }
 
