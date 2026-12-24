@@ -532,7 +532,15 @@ function attachSoundEvents() {
   });
   if (document.documentElement.dataset.vybeSounds) return; document.documentElement.dataset.vybeSounds = "true";
   document.addEventListener("pointerdown", event => { if (event.target.closest("a,button") && !event.target.closest(".sound-toggle")) playInterfaceSound(); }, {passive:true});
-  document.addEventListener("wheel", event => { if (!soundEnabled || !event.target.closest(".show-shelf,.episode-row")) return; const now=Date.now(); if(now-lastScrollSoundAt<180)return; lastScrollSoundAt=now; playInterfaceSound("scroll"); }, {passive:true});
+  const playScrollCue = event => {
+    if (!soundEnabled || !event.target.closest(".show-shelf,.episode-row")) return;
+    const now = Date.now();
+    if (now - lastScrollSoundAt < 220) return;
+    lastScrollSoundAt = now;
+    playInterfaceSound("scroll");
+  };
+  document.addEventListener("wheel", playScrollCue, {passive:true});
+  document.addEventListener("scroll", playScrollCue, {passive:true, capture:true});
 }
 
 // ==========================================
@@ -628,7 +636,7 @@ function browsePage() {
       <h1>Browse VYBE</h1>
       ${section("Movies", "FEATURE FILMS", LIBRARY.movies.map(libraryCard))}
       ${section("Short Films", "SHORT-FORM STORIES", LIBRARY.shortFilms.map(libraryCard))}
-      ${section("Reality Shows", "SERIES AND COMPETITIONS", SHOWS.map(showCard))}
+      ${SHOWS.map(showShelf).join("")}
       ${section("Videos", "CREATOR VIDEOS", LIBRARY.videos.map(libraryCard))}
     </section>
   `;
@@ -1151,3 +1159,4 @@ window.addEventListener("hashchange", render);
 window.addEventListener("beforeunload", stopPlayerTracking);
 
 render();
+if (soundEnabled) window.setTimeout(() => playInterfaceSound("loading"), 250);
