@@ -52,7 +52,7 @@
 
   <div id="vybe-loading-screen">
     <video autoplay muted playsinline preload="auto">
-      <source src="/vybe-loading.mp4" type="video/mp4">
+      <source src="vybe-loading.mp4" type="video/mp4">
     </video>
   </div>
 
@@ -90,12 +90,11 @@
       }, 800);
     }
 
-    loadingVideo.addEventListener("ended", finishLoading);
-
-    loadingVideo.addEventListener("error", finishLoading);
-
-    // Fallback if the video takes too long
-    setTimeout(finishLoading, 15000);
+    loadingVideo.addEventListener("ended", finishLoading, { once: true });
+    loadingVideo.addEventListener("error", finishLoading, { once: true });
+    loadingVideo.addEventListener("abort", finishLoading, { once: true });
+    const playback = loadingVideo.play();
+    if (playback && typeof playback.catch === "function") playback.catch(finishLoading);
   </script>
 
 </body>
