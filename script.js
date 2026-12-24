@@ -122,6 +122,19 @@ const SHOWS = [
         youtube: "ViuMU7s6-og"
       }]
     }]
+  },
+  {
+    id: "brookhaven-academy",
+    title: "Brookhaven Academy",
+    creators: "Brookhaven Academy",
+    description: "Step into Brookhaven Academy and follow every episode across the available seasons.",
+    logo: "",
+    seasons: [
+      { name: "Season 1", playlistId: "PLyWK5Kb8kXLjH-y_pWFq4r3ofJWo7N1yj", episodes: [] },
+      { name: "Season 2", playlistId: "PLyWK5Kb8kXLj1eZVY7Ry4TUhpgY79Ycq7", episodes: [] },
+      { name: "Season 3", playlistId: "PLyWK5Kb8kXLiz8j9mhgdbmFG28f5hsCqh", episodes: [] },
+      { name: "Season 5", playlistId: "PLyWK5Kb8kXLjksFYbeUuKoEcIufjzuPy2", episodes: [] }
+    ]
   }
 ];
 
@@ -420,7 +433,10 @@ function showCard(show) {
     <article class="show-card">
       <a href="#/show/${show.id}">
         <div class="show-card-image">
-          <img src="${escapeHTML(show.logo)}" alt="${escapeHTML(show.title)}" loading="lazy">
+          ${show.logo
+            ? `<img src="${escapeHTML(show.logo)}" alt="${escapeHTML(show.title)}" loading="lazy">`
+            : `<div class="thumbnail-placeholder academy-logo-tile"><span>VYBE ORIGINAL</span><strong>${escapeHTML(show.title)}</strong></div>`
+          }
         </div>
         <div class="card-info">
           <h3>${escapeHTML(show.title)}</h3>
@@ -788,11 +804,28 @@ function showPage(id, requestedSeason) {
 
       <h3>${escapeHTML(selectedSeason.name)}</h3>
 
-      <div class="show-grid">
-        ${selectedSeason.episodes.map(episode =>
-          episodeCard(show, episode, selectedSeason.name)
-        ).join("")}
-      </div>
+      ${selectedSeason.playlistId ? `
+        <div class="playlist-player-wrap">
+          <div class="player playlist-player">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(selectedSeason.playlistId)}"
+              title="${escapeHTML(show.title)} ${escapeHTML(selectedSeason.name)} playlist"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="playlist-note">All episodes from ${escapeHTML(selectedSeason.name)} are loaded from the original YouTube playlist. Use the playlist controls to browse episodes and their thumbnails.</p>
+          <a class="secondary-button playlist-open-link" href="https://www.youtube.com/playlist?list=${encodeURIComponent(selectedSeason.playlistId)}" target="_blank" rel="noopener noreferrer">View full season on YouTube ↗</a>
+        </div>
+      ` : `
+        <div class="show-grid">
+          ${selectedSeason.episodes.map(episode =>
+            episodeCard(show, episode, selectedSeason.name)
+          ).join("")}
+        </div>
+      `}
     </section>
 
     ${reviewsSection(show)}
