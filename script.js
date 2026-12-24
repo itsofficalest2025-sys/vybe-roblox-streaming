@@ -516,44 +516,80 @@ function showShelf(show) {
 
 let soundContext = null;
 let lastScrollSoundAt = 0;
-function playInterfaceSound(kind = "click") {
+async function ensureSoundContext() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  soundContext ||= new AC();
+  if (soundContext.state === "suspended") await soundContext.resume();
+  return soundContext;
+}
+async function playInterfaceSound(kind = "click") {
   if (!soundEnabled) return;
   try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    soundContext ||= new AC();
-    if (soundContext.state === "suspended") soundContext.resume();
-    const osc = soundContext.createOscillator(), gain = soundContext.createGain(), now = soundContext.currentTime;
-    const freq = kind === "scroll" ? 510 : 680, duration = kind === "scroll" ? .035 : .075;
-    osc.type = "sine"; osc.frequency.setValueAtTime(freq, now); osc.frequency.exponentialRampToValueAtTime(freq * .78, now + duration);
-    gain.gain.setValueAtTime(kind === "scroll" ? .012 : .022, now); gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
-    osc.connect(gain); gain.connect(soundContext.destination); osc.start(now); osc.stop(now + duration);
-  } catch (error) { console.warn("VYBE sound unavailable", error); }
+    const context = await ensureSoundContext();
+    if (!context || context.state !== "running") return;
+    const now = context.currentTime;
+    const notes = kind === "enable" ? [523.25, 659.25, 783.99]
+      : kind === "scroll" ? [440]
+      : [587.33, 783.99];
+    notes.forEach((frequency, index) => {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const startAt = now + index * (kind === "enable" ? 0.075 : 0.025);
+      const duration = kind === "scroll" ? 0.045 : 0.105;
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, startAt);
+      oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.92, startAt + duration);
+      gain.gain.setValueAtTime(kind === "scroll" ? 0.009 : 0.018, startAt);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(startAt);
+      oscillator.stop(startAt + duration);
+    });
+  } catch (error) {
+    console.warn("VYBE sound could not start:", error);
+  }
 }
 function updateSoundButton() {
-  const button = document.querySelector(".sound-toggle"); if (!button) return;
+  const button = document.querySelector(".sound-toggle");
+  if (!button) return;
   button.setAttribute("aria-pressed", String(soundEnabled));
   button.setAttribute("aria-label", soundEnabled ? "Turn interface sounds off" : "Turn interface sounds on");
-  button.querySelector(".sound-label").textContent = soundEnabled ? "Sound on" : "Sound off";
-  button.querySelector(".sound-icon").textContent = soundEnabled ? "♫" : "♪";
+  const label = button.querySelector(".sound-label");
+  const icon = button.querySelector(".sound-icon");
+  if (label) label.textContent = soundEnabled ? "Sound on" : "Sound off";
+  if (icon) icon.textContent = soundEnabled ? "♫" : "♪";
 }
 function attachSoundEvents() {
   updateSoundButton();
   document.querySelectorAll(".sound-toggle").forEach(button => {
-    if (button.dataset.soundBound) return; button.dataset.soundBound = "true";
-    button.addEventListener("click", () => { soundEnabled = !soundEnabled; saveStorage(STORAGE.sound, soundEnabled); updateSoundButton(); if (soundEnabled) playInterfaceSound(); });
+    if (button.dataset.soundBound) return;
+    button.dataset.soundBound = "true";
+    button.addEventListener("click", async () => {
+      soundEnabled = !soundEnabled;
+      saveStorage(STORAGE.sound, soundEnabled);
+      updateSoundButton();
+      if (soundEnabled) {
+        try { await ensureSoundContext(); } catch (error) { console.warn("VYBE audio permission unavailable:", error); }
+        playInterfaceSound("enable");
+      }
+    });
   });
-  if (document.documentElement.dataset.vybeSounds) return; document.documentElement.dataset.vybeSounds = "true";
-  document.addEventListener("pointerdown", event => { if (event.target.closest("a,button") && !event.target.closest(".sound-toggle")) playInterfaceSound(); }, {passive:true});
+  if (document.documentElement.dataset.vybeSounds) return;
+  document.documentElement.dataset.vybeSounds = "true";
+  document.addEventListener("pointerdown", event => {
+    if (event.target.closest("a,button") && !event.target.closest(".sound-toggle")) playInterfaceSound("click");
+  }, {passive:true});
   const playScrollCue = event => {
     if (!soundEnabled || !event.target.closest(".show-shelf,.episode-row")) return;
     const now = Date.now();
-    if (now - lastScrollSoundAt < 220) return;
+    if (now - lastScrollSoundAt < 260) return;
     lastScrollSoundAt = now;
     playInterfaceSound("scroll");
   };
   document.addEventListener("wheel", playScrollCue, {passive:true});
-  document.addEventListener("scroll", playScrollCue, {passive:true, capture:true});
+  document.addEventListener("scroll", playScrollCue, {passive:true,capture:true});
 }
 
 // ==========================================
