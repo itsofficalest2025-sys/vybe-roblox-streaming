@@ -5,6 +5,7 @@ const ASSETS = {
   houseboundLogo: "/Hand-Drawn Housebound Graffiti Logo.png",
   houseboundBanner: "/Housebound Roblox Night Market.png",
   houseboundEp1: "/Housebound EP1_ Living Room Chaos.png",
+  houseboundEp2: "/Housebound_ Laser Mania!.png",
 
   unpluggedLogo: "/UNPLUGGED LOGO.png",
   unpluggedS4Final: "/UNPLUGGED S4 EP 14 FINAL.png",
@@ -19,6 +20,11 @@ const ASSETS = {
   creatorStatusEp1: "/creator status episode 1 season 1.jpg"
 };
 
+
+// ==========================================
+// SHOW DATABASE
+// ==========================================
+
 const SHOWS = [
   {
     id: "housebound",
@@ -28,6 +34,7 @@ const SHOWS = [
       "One house. Two contestants. Endless challenges. Follow the Roblox reality competition.",
     logo: ASSETS.houseboundLogo,
     banner: ASSETS.houseboundBanner,
+
     seasons: [
       {
         name: "Season 1",
@@ -37,21 +44,26 @@ const SHOWS = [
             number: 1,
             title: "Living Room Chaos",
             thumbnail: ASSETS.houseboundEp1,
-            youtube: "ila8TjxCOwo"
+            youtube: "ila8TjxCOwo",
+            description:
+              "Welcome to Housebound! Follow the contestants as they enter the house and begin their competition."
           },
           {
             id: "housebound-s1-ep2",
             number: 2,
-            title: "Episode 2",
-            thumbnail: ASSETS.houseboundBanner,
-            youtube: ""
+            title: "Draco & Jared's FIRST CHALLENGE! LASER MANIA! 10K ROBUX LOST!",
+            thumbnail: ASSETS.houseboundEp2,
+            youtube: "6yNI7sc1UUY",
+            description:
+              "It's time for Draco and Jared's FIRST EVER Housebound challenge! 🔴 The boys take on LASER MANIA, a room filled with moving lasers where one wrong move could cost them thousands of Robux! They started with 50,000 Robux in the prize fund, but after two laser penalties, they've already lost 10,000 ROBUX! Can Draco and Jared make it to the finish without losing even more? Hosted by MrRewards and LilItsOffical.\n\n🎬 HOUSEBOUND SEASON 1 – EPISODE 2\nSubscribe for more Housebound!\n#Housebound #Roblox #LaserMania"
           },
           {
             id: "housebound-s1-ep3",
             number: 3,
             title: "Episode 3",
             thumbnail: ASSETS.houseboundBanner,
-            youtube: ""
+            youtube: "",
+            description: "Coming soon."
           }
         ]
       }
@@ -65,6 +77,7 @@ const SHOWS = [
     description:
       "UK Roblox creators compete in the ultimate creator reality show. Survive the struggle. Earn the luxury.",
     logo: ASSETS.unpluggedLogo,
+
     seasons: [
       {
         name: "Season 4",
@@ -78,6 +91,7 @@ const SHOWS = [
           }
         ]
       },
+
       {
         name: "Season 5",
         episodes: [
@@ -125,6 +139,7 @@ const SHOWS = [
           }
         ]
       },
+
       {
         name: "Season 6",
         episodes: [
@@ -146,6 +161,7 @@ const SHOWS = [
     description:
       "Survive the struggle. Earn the luxury. A Roblox creator competition where contestants face challenges to compete for the prize.",
     logo: ASSETS.creatorStatusLogo,
+
     seasons: [
       {
         name: "Season 1",
@@ -163,7 +179,17 @@ const SHOWS = [
   }
 ];
 
+
+// ==========================================
+// APP
+// ==========================================
+
 const app = document.getElementById("app");
+
+
+// ==========================================
+// SEASON HELPERS
+// ==========================================
 
 function getSeasonIndex(show, requestedIndex) {
   if (!show || !show.seasons) return 0;
@@ -181,6 +207,11 @@ function getSeasonIndex(show, requestedIndex) {
   return 0;
 }
 
+
+// ==========================================
+// EPISODE IMAGE
+// ==========================================
+
 function getEpisodeImage(episode) {
   if (episode.thumbnail) return episode.thumbnail;
 
@@ -190,6 +221,11 @@ function getEpisodeImage(episode) {
 
   return "";
 }
+
+
+// ==========================================
+// SHOW CARDS
+// ==========================================
 
 function showCard(show) {
   return `
@@ -209,6 +245,11 @@ function showCard(show) {
     </a>
   `;
 }
+
+
+// ==========================================
+// EPISODE CARDS
+// ==========================================
 
 function episodeCard(show, episode, seasonName, seasonIndex) {
   const image = getEpisodeImage(episode);
@@ -235,6 +276,11 @@ function episodeCard(show, episode, seasonName, seasonIndex) {
   `;
 }
 
+
+// ==========================================
+// HEADER
+// ==========================================
+
 function header() {
   return `
     <header class="site-header">
@@ -253,6 +299,11 @@ function header() {
   `;
 }
 
+
+// ==========================================
+// FOOTER
+// ==========================================
+
 function footer() {
   return `
     <footer class="site-footer">
@@ -262,6 +313,11 @@ function footer() {
     </footer>
   `;
 }
+
+
+// ==========================================
+// HOME PAGE
+// ==========================================
 
 function homePage() {
   const featured = SHOWS[0];
@@ -282,6 +338,8 @@ function homePage() {
     });
   });
 
+  latestEpisodes.reverse();
+
   return `
     <section class="hero" style="
       background-image:
@@ -290,18 +348,21 @@ function homePage() {
     ">
       <div class="hero-content">
         <p class="eyebrow">FEATURED ON VYBE</p>
+
         <img
           class="hero-logo"
           src="${featured.logo}"
           alt="${featured.title}"
         >
+
         <h1>${featured.title}</h1>
         <p>${featured.description}</p>
 
         <div class="hero-buttons">
-          <a class="primary-button" href="#/watch/housebound/housebound-s1-ep1">
+          <a class="primary-button" href="#/watch/housebound/housebound-s1-ep2">
             ▶ WATCH NOW
           </a>
+
           <a class="secondary-button" href="#/show/housebound">
             MORE INFORMATION
           </a>
@@ -336,6 +397,11 @@ function homePage() {
   `;
 }
 
+
+// ==========================================
+// BROWSE PAGE
+// ==========================================
+
 function browsePage() {
   return `
     <section class="content-section">
@@ -349,6 +415,11 @@ function browsePage() {
     </section>
   `;
 }
+
+
+// ==========================================
+// SHOW PAGE
+// ==========================================
 
 function showPage(id, requestedSeason) {
   const show = SHOWS.find(item => item.id === id);
@@ -391,6 +462,7 @@ function showPage(id, requestedSeason) {
 
         <div class="season-select-wrap">
           <label for="season-select">Season</label>
+
           <select
             id="season-select"
             class="season-select"
@@ -424,6 +496,11 @@ function showPage(id, requestedSeason) {
   `;
 }
 
+
+// ==========================================
+// WATCH PAGE
+// ==========================================
+
 function watchPage(showId, episodeKey) {
   const show = SHOWS.find(item => item.id === showId);
 
@@ -448,8 +525,11 @@ function watchPage(showId, episodeKey) {
     return `<section class="content-section"><h1>Episode not found</h1></section>`;
   }
 
+  const episodeDescription = episode.description || show.description;
+
   return `
     <section class="content-section watch-section">
+
       <a href="#/show/${show.id}" class="back-link">
         ← Back to ${show.title}
       </a>
@@ -484,11 +564,19 @@ function watchPage(showId, episodeKey) {
       <div class="episode-information">
         <h2>${show.title}</h2>
         <p>${seasonName} • Episode ${episode.number}</p>
-        <p>${show.description}</p>
+        <p class="episode-description">
+          ${episodeDescription.replace(/\n/g, "<br>")}
+        </p>
       </div>
+
     </section>
   `;
 }
+
+
+// ==========================================
+// SEARCH PAGE
+// ==========================================
 
 function searchPage() {
   return `
@@ -509,6 +597,11 @@ function searchPage() {
   `;
 }
 
+
+// ==========================================
+// CATEGORIES PAGE
+// ==========================================
+
 function categoriesPage() {
   return `
     <section class="content-section">
@@ -523,6 +616,11 @@ function categoriesPage() {
   `;
 }
 
+
+// ==========================================
+// MY LIST PAGE
+// ==========================================
+
 function myListPage() {
   return `
     <section class="content-section">
@@ -532,6 +630,11 @@ function myListPage() {
     </section>
   `;
 }
+
+
+// ==========================================
+// MAIN RENDER SYSTEM
+// ==========================================
 
 function render() {
   const parts = window.location.hash
@@ -543,23 +646,33 @@ function render() {
 
   if (parts.length === 0) {
     page = homePage();
+
   } else if (parts[0] === "browse") {
     page = browsePage();
+
   } else if (parts[0] === "show") {
     page = showPage(parts[1], parts[2]);
+
   } else if (parts[0] === "watch") {
     page = watchPage(parts[1], parts[2]);
+
   } else if (parts[0] === "search") {
     page = searchPage();
+
   } else if (parts[0] === "categories") {
     page = categoriesPage();
+
   } else if (parts[0] === "my-list") {
     page = myListPage();
+
   } else {
     page = `<section class="content-section"><h1>Page not found</h1></section>`;
   }
 
   app.innerHTML = header() + page + footer();
+
+
+  // SEASON SELECTOR
 
   const seasonSelect = document.getElementById("season-select");
 
@@ -571,6 +684,9 @@ function render() {
       window.location.hash = `#/show/${showId}/${seasonIndex}`;
     });
   }
+
+
+  // SEARCH SYSTEM
 
   const searchInput = document.getElementById("search-input");
 
@@ -594,5 +710,11 @@ function render() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+
+// ==========================================
+// START VYBE
+// ==========================================
+
 window.addEventListener("hashchange", render);
+
 render();
