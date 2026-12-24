@@ -4,15 +4,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080810">
+  <meta name="theme-color" content="#09090d">
+
   <title>VYBE — Your Shows. Your World.</title>
+
   <meta name="description" content="Discover and watch Roblox creator shows on VYBE.">
+
+  <link rel="icon" href="VYBE Neon Streaming Logo.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <div id="app">
-    <p style="padding:40px;text-align:center">Loading VYBE...</p>
+
+  <!-- VYBE INTRO -->
+  <div id="vybe-loader" class="vybe-loader" aria-label="Loading VYBE">
+    <div class="loader-content">
+      <img
+        src="VYBE Neon Streaming Logo.png"
+        alt="VYBE"
+        class="loader-logo"
+      >
+
+      <div class="loader-progress">
+        <div class="loader-progress-fill"></div>
+      </div>
+
+      <p>YOUR SHOWS. YOUR WORLD.</p>
+    </div>
   </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="app">
+    <noscript>
+      <p>Please enable JavaScript to use VYBE.</p>
+    </noscript>
+
+    <p class="initial-loading">Loading VYBE...</p>
+  </div>
+
+  <!-- APPLICATION SCRIPTS -->
   <script src="script.js"></script>
+
+  <script>
+    // Remove the intro after the page has loaded.
+    window.addEventListener("load", function () {
+      const loader = document.getElementById("vybe-loader");
+
+      if (loader) {
+        setTimeout(function () {
+          loader.classList.add("loader-hidden");
+
+          setTimeout(function () {
+            loader.remove();
+          }, 500);
+
+        }, 900);
+      }
+    });
+  </script>
+
 </body>
 </html>
