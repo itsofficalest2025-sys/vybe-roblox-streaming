@@ -791,7 +791,7 @@ function showPage(id, requestedSeason) {
         ${show.id === "brookhaven-academy" ? `
           <div class="creator-credit">
             <strong>Creator credit</strong>
-            <p>Brookhaven Academy episodes and thumbnails are from the original YouTube playlists. Please use the playlist links below to view and credit the original uploader.</p>
+            <p>Created by <a href="https://www.youtube.com/@OfficialBrookhavenAcademy" target="_blank" rel="noopener noreferrer">Brookhaven Academy ↗</a>. Episodes and season artwork are credited to the original creator.</p>
             <div class="creator-credit-links">
               ${show.seasons.map(season => `<a href="https://www.youtube.com/playlist?list=${encodeURIComponent(season.playlistId)}" target="_blank" rel="noopener noreferrer">${escapeHTML(season.name)} original playlist ↗</a>`).join("")}
             </div>
@@ -825,7 +825,7 @@ function showPage(id, requestedSeason) {
 
       <h3>${escapeHTML(selectedSeason.name)}</h3>
 
-      ${selectedSeason.playlistId ? `
+      ${selectedSeason.playlistId && !selectedSeason.episodes.length ? `
         <div class="playlist-player-wrap">
           <div class="player playlist-player">
             <iframe
@@ -846,6 +846,7 @@ function showPage(id, requestedSeason) {
             episodeCard(show, episode, selectedSeason.name)
           ).join("")}
         </div>
+        ${selectedSeason.playlistId ? `<a class="secondary-button playlist-open-link" href="https://www.youtube.com/playlist?list=${encodeURIComponent(selectedSeason.playlistId)}" target="_blank" rel="noopener noreferrer">View full season playlist on YouTube ↗</a>` : ""}
       `}
     </section>
 
