@@ -151,6 +151,16 @@ const SHOWS = [
 
 const LIBRARY = {
   movies: [{
+    id: "his-dad-only-loved-famous-brother",
+    title: "His Dad Only Loved His Famous Brother!",
+    subtitle: "His Dad Only Loved His Famous Brother! (Roblox Movie)",
+    creator: "BloxBusters",
+    type: "Movie",
+    youtube: "zYfVKyPrXz0",
+    thumbnail: "https://img.youtube.com/vi/zYfVKyPrXz0/hqdefault.jpg",
+    description: "A Roblox movie by BloxBusters. Jack has spent his life living in the shadow of his younger brother, Leo, who became famous.",
+    creatorUrl: "https://www.youtube.com/@bloxbustersmovies"
+  }, {
     id: "silent-screams-of-bloxburg",
     title: "The Silent Screams of Bloxburg",
     subtitle: "The Silent Screams of Bloxburg | Roblox Movie - Bloxburg",
