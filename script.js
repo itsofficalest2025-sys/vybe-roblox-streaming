@@ -771,7 +771,10 @@ function showPage(id, requestedSeason) {
         url('${show.banner || show.logo}');
     ">
       <div class="show-detail-content">
-        <img class="detail-logo" src="${show.logo}" alt="${escapeHTML(show.title)} logo">
+        ${show.logo
+          ? `<img class="detail-logo" src="${escapeHTML(show.logo)}" alt="${escapeHTML(show.title)} logo">`
+          : `<div class="detail-logo academy-detail-logo" role="img" aria-label="${escapeHTML(show.title)}">BROOKHAVEN<br>ACADEMY</div>`
+        }
         <p class="eyebrow">AVAILABLE ON VYBE</p>
         <h1>${escapeHTML(show.title)}</h1>
         <p>Created by ${escapeHTML(show.creators)}</p>
