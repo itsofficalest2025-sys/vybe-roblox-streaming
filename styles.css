@@ -1230,3 +1230,18 @@ body{
 @media(prefers-reduced-motion:reduce){
   .episode-row .episode-card,.episode-row .vybe-feature-card,.episode-row .episode-thumbnail img{transition:none}
 }
+
+/* Horizontal home-page shelves with accessible arrow navigation */
+.carousel-section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.carousel-section-heading h2{margin:0}
+.carousel-section-heading .eyebrow{margin-bottom:6px}
+.home-carousel-row{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:16px;padding:5px 3px 18px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none}
+.home-carousel-row::-webkit-scrollbar{display:none}
+.home-carousel-row>*{flex:0 0 clamp(220px,24vw,310px);min-width:0;scroll-snap-align:start}
+.carousel-arrows{display:flex;gap:8px;flex-shrink:0}
+.carousel-arrow{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(28,29,34,.9);color:#fff;font-size:27px;line-height:1;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.carousel-arrow:hover{background:#38323f;border-color:rgba(190,165,255,.65);transform:scale(1.06)}
+.episode-row-wrap{display:flex;align-items:center;gap:10px}
+.episode-row-wrap .episode-row{flex:1;min-width:0}
+.episode-arrow{flex:0 0 38px}
+@media(max-width:650px){.home-carousel-row>*{flex-basis:78%}.carousel-arrow{width:34px;height:34px;font-size:24px}.episode-row-wrap{gap:5px}.episode-arrow{flex-basis:32px;width:32px;height:32px}}
