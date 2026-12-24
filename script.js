@@ -126,11 +126,18 @@ const SHOWS = [
   {
     id: "brookhaven-academy",
     title: "Brookhaven Academy",
-    creators: "Original series creator — see the linked YouTube playlists for uploader credit",
+    creators: "Brookhaven Academy",
     description: "Step into Brookhaven Academy and follow every episode across the available seasons.",
     logo: "",
     seasons: [
-      { name: "Season 1", playlistId: "PLyWK5Kb8kXLjH-y_pWFq4r3ofJWo7N1yj", episodes: [] },
+      { name: "Season 1", playlistId: "PLyWK5Kb8kXLjH-y_pWFq4r3ofJWo7N1yj", episodes: [
+        { id: "brookhaven-academy-s1-ep1", number: 1, title: "Episode 1", thumbnail: "assets/brookhaven-academy/s1e1.svg", youtube: "FtJVNadlEq0" },
+        { id: "brookhaven-academy-s1-ep2", number: 2, title: "Episode 2", thumbnail: "assets/brookhaven-academy/s1e2.svg", youtube: "UUJ2uBSuu2Y" },
+        { id: "brookhaven-academy-s1-ep3", number: 3, title: "Episode 3", thumbnail: "assets/brookhaven-academy/s1e3.svg", youtube: "H4xc4p-k6Xk" },
+        { id: "brookhaven-academy-s1-ep4", number: 4, title: "Episode 4", thumbnail: "assets/brookhaven-academy/s1e4.svg", youtube: "WeQSuun49nQ" },
+        { id: "brookhaven-academy-s1-ep5", number: 5, title: "Episode 5", thumbnail: "assets/brookhaven-academy/s1e5.svg", youtube: "f76UPIPZO28" },
+        { id: "brookhaven-academy-s1-ep6", number: 6, title: "Episode 6", thumbnail: "assets/brookhaven-academy/s1e6.svg", youtube: "wV2MabDlNKk" }
+      ] },
       { name: "Season 2", playlistId: "PLyWK5Kb8kXLj1eZVY7Ry4TUhpgY79Ycq7", episodes: [] },
       { name: "Season 3", playlistId: "PLyWK5Kb8kXLiz8j9mhgdbmFG28f5hsCqh", episodes: [] },
       { name: "Season 5", playlistId: "PLyWK5Kb8kXLjksFYbeUuKoEcIufjzuPy2", episodes: [] }
