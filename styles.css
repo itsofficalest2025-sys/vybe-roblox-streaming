@@ -1245,3 +1245,159 @@ body{
 .episode-row-wrap .episode-row{flex:1;min-width:0}
 .episode-arrow{flex:0 0 38px}
 @media(max-width:650px){.home-carousel-row>*{flex-basis:78%}.carousel-arrow{width:34px;height:34px;font-size:24px}.episode-row-wrap{gap:5px}.episode-arrow{flex-basis:32px;width:32px;height:32px}}
+
+
+/* VYBE category banners — cinematic purple artwork built into the interface */
+.categories-page{
+  max-width:1660px;
+  padding-top:42px;
+  padding-bottom:64px;
+}
+.categories-page>h1{
+  margin:5px 0 8px;
+  font-size:clamp(30px,4vw,42px);
+  letter-spacing:-1.4px;
+}
+.categories-intro{
+  margin:0 0 25px;
+  max-width:680px;
+  color:#aaa9b5;
+  font-size:14px;
+  line-height:1.6;
+}
+.category-banner-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.category-banner{
+  --banner-glow:rgba(142,55,255,.62);
+  --banner-wash:rgba(92,28,192,.35);
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  min-width:0;
+  min-height:174px;
+  aspect-ratio:3.25/1;
+  overflow:hidden;
+  padding:clamp(18px,3vw,34px);
+  border:1px solid rgba(164,94,255,.8);
+  border-radius:13px;
+  color:#fff;
+  text-decoration:none;
+  background:
+    radial-gradient(ellipse at 78% 18%,var(--banner-glow),transparent 35%),
+    radial-gradient(ellipse at 12% 100%,var(--banner-wash),transparent 52%),
+    linear-gradient(112deg,#080810 0%,#171025 52%,#090811 100%);
+  box-shadow:inset 0 0 28px rgba(132,45,255,.17),0 5px 22px rgba(0,0,0,.28);
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,filter .24s ease;
+}
+.category-banner:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:46%;
+  aspect-ratio:1;
+  right:5%;
+  top:50%;
+  transform:translateY(-50%) rotate(-13deg);
+  border:2px solid rgba(194,151,255,.32);
+  border-radius:28%;
+  background:linear-gradient(135deg,rgba(150,65,255,.18),rgba(27,22,54,.05));
+  box-shadow:0 0 32px var(--banner-glow),inset 0 0 35px rgba(153,73,255,.18);
+}
+.category-banner:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  opacity:.85;
+  background:
+    linear-gradient(110deg,transparent 34%,rgba(151,76,255,.13) 62%,transparent 83%),
+    repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.018) 23px 24px);
+  pointer-events:none;
+}
+.category-banner:hover{
+  transform:translateY(-3px);
+  border-color:#d0a6ff;
+  box-shadow:inset 0 0 34px rgba(150,65,255,.23),0 12px 32px rgba(0,0,0,.42),0 0 22px rgba(135,55,255,.2);
+  filter:brightness(1.08);
+}
+.category-banner-mark{
+  position:absolute;
+  right:12%;
+  top:50%;
+  transform:translateY(-50%);
+  display:grid;
+  place-items:center;
+  width:clamp(76px,10vw,132px);
+  aspect-ratio:1;
+  color:#fff;
+  font-size:clamp(42px,6vw,78px);
+  font-weight:900;
+  line-height:1;
+  text-shadow:0 0 20px var(--banner-glow),0 4px 18px #000;
+  opacity:.9;
+}
+.category-banner-content{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+  max-width:76%;
+}
+.category-banner-content strong{
+  color:#fff;
+  font-size:clamp(23px,3.2vw,43px);
+  font-weight:950;
+  line-height:1;
+  letter-spacing:-1.4px;
+  text-shadow:0 3px 14px #000,0 0 18px rgba(171,111,255,.38);
+}
+.category-banner-content>span{
+  color:#f0eafa;
+  font-size:clamp(8px,.9vw,11px);
+  font-weight:800;
+  letter-spacing:2.1px;
+  line-height:1.4;
+  text-shadow:0 2px 8px #000;
+}
+.category-banner-arrow{
+  position:absolute;
+  right:17px;
+  bottom:14px;
+  color:#d7b8ff;
+  font-size:20px;
+  opacity:.85;
+}
+.category-art-movies{--banner-glow:rgba(91,112,255,.62);--banner-wash:rgba(107,37,255,.4)}
+.category-art-movies:before{border-radius:50%;transform:translateY(-50%) rotate(24deg);border-width:7px}
+.category-art-short-films{--banner-glow:rgba(187,51,255,.7);--banner-wash:rgba(102,35,214,.4)}
+.category-art-short-films:before{border-radius:12%;transform:translateY(-50%) rotate(8deg)}
+.category-art-reality{--banner-glow:rgba(148,55,255,.72);--banner-wash:rgba(67,35,166,.42)}
+.category-art-reality:before{border-radius:50%;width:38%;border-width:3px}
+.category-art-brookhaven{--banner-glow:rgba(40,143,255,.56);--banner-wash:rgba(31,128,93,.42);background:radial-gradient(ellipse at 80% 20%,rgba(64,155,255,.5),transparent 38%),linear-gradient(112deg,#090b13,#122a37 57%,#101b23)}
+.category-art-brookhaven:before{border-radius:9px;transform:translateY(-50%) rotate(0);background:linear-gradient(135deg,rgba(105,193,255,.25),rgba(255,255,255,.04))}
+.category-art-bloxburg{--banner-glow:rgba(255,176,91,.54);--banner-wash:rgba(44,151,103,.4);background:radial-gradient(ellipse at 78% 18%,rgba(255,185,107,.4),transparent 38%),linear-gradient(112deg,#090b12,#20302b 57%,#111b1b)}
+.category-art-bloxburg:before{border-radius:8px;background:linear-gradient(135deg,rgba(255,215,161,.2),rgba(255,255,255,.03))}
+.category-art-custom-maps{--banner-glow:rgba(71,211,255,.62);--banner-wash:rgba(125,57,255,.45)}
+.category-art-custom-maps:before{border-radius:50% 50% 12% 12%;transform:translateY(-42%) rotate(45deg)}
+.category-art-other-games{--banner-glow:rgba(255,89,156,.58);--banner-wash:rgba(44,104,255,.4)}
+.category-art-other-games:before{border-radius:18%;transform:translateY(-50%) rotate(28deg)}
+.category-art-videos{--banner-glow:rgba(169,54,255,.72);--banner-wash:rgba(74,39,188,.45)}
+.category-art-videos:before{border-radius:16%;width:42%;background:linear-gradient(135deg,rgba(171,75,255,.32),rgba(18,17,39,.2))}
+@media(max-width:760px){
+  .category-banner-grid{grid-template-columns:1fr;gap:11px}
+  .category-banner{min-height:148px;aspect-ratio:2.8/1;padding:20px}
+  .category-banner-content{max-width:78%}
+  .category-banner-content strong{font-size:clamp(25px,7vw,38px)}
+  .category-banner-content>span{font-size:9px;letter-spacing:1.5px}
+}
+@media(max-width:420px){
+  .category-banner{min-height:132px;aspect-ratio:2.35/1}
+  .category-banner-mark{right:8%;font-size:42px;width:75px}
+  .category-banner-content strong{font-size:25px}
+  .category-banner-content>span{font-size:8px;letter-spacing:1px}
+}
+@media(prefers-reduced-motion:reduce){.category-banner{transition:none}}
