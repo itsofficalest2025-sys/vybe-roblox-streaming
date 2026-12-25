@@ -736,27 +736,30 @@ function browsePage() {
 
 function categoriesPage() {
   const categories = [
-    { title: "Movies", description: "Full-length films", href: "#/category/movies" },
-    { title: "Short Films", description: "Short stories and films", href: "#/category/short-films" },
-    { title: "Reality Shows", description: "Series and competitions", href: "#/category/reality-shows" },
-    { title: "Brookhaven", description: "Stories and films made in Brookhaven", href: "#/category/brookhaven" },
-    { title: "Bloxburg", description: "Movies and stories made in Bloxburg", href: "#/category/bloxburg" },
-    { title: "Creator Custom Maps", description: "Films made in custom maps built by Roblox creators", href: "#/category/custom-maps" },
-    { title: "Other Roblox Games", description: "Films and series made in other Roblox games", href: "#/category/other-roblox-games" },
-    { title: "Videos", description: "Regular creator videos", href: "#/category/videos" }
+    { id: "movies", title: "Movies", subtitle: "FULL-LENGTH FILMS", description: "Feature-length stories and films", href: "#/category/movies", art: "movies", icon: "▤" },
+    { id: "short-films", title: "Short Films", subtitle: "SHORT STORIES AND FILMS", description: "Original short stories and cinematic moments", href: "#/category/short-films", art: "short-films", icon: "🎬" },
+    { id: "reality-shows", title: "Reality Shows", subtitle: "COMPETITION SERIES AND SHOWS", description: "Challenges, competitions and creator series", href: "#/category/reality-shows", art: "reality", icon: "✦" },
+    { id: "brookhaven", title: "Brookhaven", subtitle: "STORIES AND FILMS MADE IN BROOKHAVEN", description: "Stories from the world of Brookhaven", href: "#/category/brookhaven", art: "brookhaven", icon: "⌂" },
+    { id: "bloxburg", title: "Bloxburg", subtitle: "MOVIES AND STORIES MADE IN BLOXBURG", description: "Films and stories set in Bloxburg", href: "#/category/bloxburg", art: "bloxburg", icon: "⌂" },
+    { id: "custom-maps", title: "Creator Custom Maps", subtitle: "FILMS MADE IN CUSTOM MAPS", description: "Creator-made worlds, maps and adventures", href: "#/category/custom-maps", art: "custom-maps", icon: "◇" },
+    { id: "other-roblox-games", title: "Other Roblox Games", subtitle: "FILMS AND SERIES IN OTHER ROBLOX GAMES", description: "Stories from across the Roblox universe", href: "#/category/other-roblox-games", art: "other-games", icon: "▦" },
+    { id: "videos", title: "Videos", subtitle: "REGULAR CREATOR VIDEOS", description: "Creator uploads, clips and videos", href: "#/category/videos", art: "videos", icon: "▶" }
   ];
 
   return `
-    <section class="content-section">
-      <p class="eyebrow">EXPLORE</p>
+    <section class="content-section categories-page">
+      <p class="eyebrow">EXPLORE VYBE</p>
       <h1>Categories</h1>
-      <div class="show-grid">
+      <p class="categories-intro">Find your next watch, from full-length films to creator-made Roblox worlds.</p>
+      <div class="category-banner-grid">
         ${categories.map(category => `
-          <a class="show-card category-card" href="${category.href}">
-            <div class="card-info">
-              <h3>${category.title}</h3>
-              <p>${category.description}</p>
-            </div>
+          <a class="category-banner category-art-${category.art}" href="${category.href}" aria-label="Explore ${category.title}">
+            <span class="category-banner-mark" aria-hidden="true">${category.icon}</span>
+            <span class="category-banner-content">
+              <strong>${category.title}</strong>
+              <span>${category.subtitle}</span>
+            </span>
+            <span class="category-banner-arrow" aria-hidden="true">↗</span>
           </a>
         `).join("")}
       </div>
